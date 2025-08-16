@@ -1,0 +1,168 @@
+/* Ice Grey Metallic Theme with Transparent 3D Effects */
+
+/* CSS Custom Properties for Dynamic Theme Switching */
+:root {
+    /* Ice Grey Metallic Color Palette */
+    --grey-primary: #78909c;
+    --grey-secondary: #90a4ae;
+    --grey-tertiary: #b0bec5;
+    --grey-light: #cfd8dc;
+    --grey-ice: #eceff1;
+    --grey-deep: #455a64;
+    --grey-dark: #263238;
+    
+    /* 3D Effect Colors */
+    --glass-bg: rgba(176, 190, 197, 0.1);
+    --glass-border: rgba(176, 190, 197, 0.2);
+    --glass-shadow: rgba(69, 90, 100, 0.1);
+    --glass-highlight: rgba(255, 255, 255, 0.2);
+    
+    /* Text Colors */
+    --grey-text-primary: #263238;
+    --grey-text-secondary: #455a64;
+    --grey-text-light: #ffffff;
+    --grey-text-muted: rgba(38, 50, 56, 0.7);
+}
+
+/* Body Background */
+.ice-grey-theme {
+    background: linear-gradient(135deg, #eceff1 0%, #e2e7ea 50%, #cfd8dc 100%);
+    min-height: 100vh;
+    background-attachment: fixed;
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(120, 144, 156, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(144, 164, 174, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(176, 190, 197, 0.05) 0%, transparent 50%);
+}
+
+/* Sidebar Styling */
+.ice-grey-theme .sidebar {
+    background: linear-gradient(180deg, var(--grey-secondary) 0%, var(--grey-primary) 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Top Navbar */
+.ice-grey-theme .top-navbar {
+    background: linear-gradient(90deg, var(--grey-secondary) 0%, var(--grey-primary) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Bottom Navigation */
+.ice-grey-theme .bottom-nav {
+    background: linear-gradient(90deg, var(--grey-secondary) 0%, var(--grey-primary) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 9999px;
+}
+
+/* Card Styling with Glassmorphism */
+.ice-grey-theme .card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border-radius: 16px;
+}
+
+/* Buttons */
+.ice-grey-theme .btn-primary {
+    background: linear-gradient(135deg, var(--grey-primary) 0%, var(--grey-deep) 100%);
+    color: var(--grey-text-light);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.ice-grey-theme .btn-secondary {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    color: var(--grey-text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Text colors */
+.ice-grey-theme .text-primary {
+    color: var(--grey-text-primary);
+}
+
+.ice-grey-theme .text-secondary {
+    color: var(--grey-text-secondary);
+}
+
+.ice-grey-theme .text-light {
+    color: var(--grey-text-light);
+}
+
+.ice-grey-theme .text-muted {
+    color: var(--grey-text-muted);
+}
+
+/* Links */
+.ice-grey-theme a {
+    color: var(--grey-deep);
+    transition: color 0.2s;
+}
+
+.ice-grey-theme a:hover {
+    color: var(--grey-primary);
+}
+
+/* Custom Scrollbar */
+.ice-grey-theme ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.ice-grey-theme ::-webkit-scrollbar-track {
+    background: var(--grey-ice);
+    border-radius: 10px;
+}
+
+.ice-grey-theme ::-webkit-scrollbar-thumb {
+    background: var(--grey-tertiary);
+    border-radius: 10px;
+}
+
+.ice-grey-theme ::-webkit-scrollbar-thumb:hover {
+    background: var(--grey-secondary);
+}
+
+/* Form elements */
+.ice-grey-theme input, 
+.ice-grey-theme select, 
+.ice-grey-theme textarea {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(144, 164, 174, 0.3);
+    border-radius: 8px;
+    color: var(--grey-text-primary);
+}
+
+.ice-grey-theme input:focus, 
+.ice-grey-theme select:focus, 
+.ice-grey-theme textarea:focus {
+    border-color: var(--grey-primary);
+    box-shadow: 0 0 0 2px rgba(120, 144, 156, 0.2);
+}
+
+/* Tables */
+.ice-grey-theme table {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.ice-grey-theme thead {
+    background: linear-gradient(90deg, var(--grey-secondary) 0%, var(--grey-primary) 100%);
+    color: var(--grey-text-light);
+}
+
+.ice-grey-theme tbody tr:nth-child(even) {
+    background: rgba(207, 216, 220, 0.3);
+}
+
+.ice-grey-theme tbody tr:hover {
+    background: rgba(176, 190, 197, 0.2);
+}

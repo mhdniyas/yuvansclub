@@ -8,6 +8,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
@@ -77,7 +78,7 @@ class User extends Authenticatable
      */
     public function isAdmin(): bool
     {
-        return $this->hasRole('president') || $this->hasRole('secretary') || $this->hasRole('treasurer');
+        return $this->roles()->where('is_admin', true)->exists();
     }
     
     /**
@@ -92,5 +93,48 @@ class User extends Authenticatable
         
         // Check if the user has a member profile and if it's active
         return $this->member && $this->member->status === 'active';
+    }
+    
+    /**
+     * Get user's primary role for display.
+     */
+    public function getPrimaryRole()
+    {
+        return $this->roles()->orderBy('is_admin', 'desc')->first();
+    }
+    
+    /**
+     * Get role badge color based on role type.
+     */
+    public function getRoleBadgeColor()
+    {
+        $role = $this->getPrimaryRole();
+        if (!$role) return 'gray';
+        
+        return match($role->name) {
+            'president' => 'purple',
+            'secretary' => 'blue', 
+            'treasurer' => 'green',
+            'vice president' => 'indigo',
+            'jointsecretary' => 'cyan',
+            'executive' => 'orange',
+            default => 'gray'
+        };
+    }
+
+    /**
+     * Get the notifications for the user.
+     */
+    public function notifications(): HasMany
+    {
+        return $this->hasMany(Notification::class);
+    }
+
+    /**
+     * Get unread notifications count.
+     */
+    public function unreadNotificationsCount(): int
+    {
+        return $this->notifications()->unread()->count();
     }
 }

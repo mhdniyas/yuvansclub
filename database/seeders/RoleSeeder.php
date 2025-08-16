@@ -4,14 +4,19 @@ namespace Database\Seeders;
 
 use App\Models\Role;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Log;
 
 class RoleSeeder extends Seeder
 {
     /**
      * Run the database seeds.
+     * 
+     * Creates all club role types with appropriate permissions.
+     * Each role has a specific description and admin status.
      */
     public function run(): void
     {
+        // Define all club roles with their permissions
         $roles = [
             [
                 'name' => 'president',
@@ -29,7 +34,7 @@ class RoleSeeder extends Seeder
                 'is_admin' => true,
             ],
             [
-                'name' => 'joint secretary',
+                'name' => 'jointsecretary',
                 'description' => 'Assists the secretary in administrative duties',
                 'is_admin' => true,
             ],
@@ -50,8 +55,19 @@ class RoleSeeder extends Seeder
             ],
         ];
 
-        foreach ($roles as $role) {
-            Role::create($role);
+        $this->command->info('Creating ' . count($roles) . ' roles...');
+
+        // Create each role
+        foreach ($roles as $roleData) {
+            try {
+                Role::create($roleData);
+                $this->command->info("Created role: {$roleData['name']}");
+            } catch (\Exception $e) {
+                Log::error("Failed to create role {$roleData['name']}: " . $e->getMessage());
+                $this->command->error("Error creating role {$roleData['name']}: " . $e->getMessage());
+            }
         }
+
+        $this->command->info('Role seeding completed successfully!');
     }
 }

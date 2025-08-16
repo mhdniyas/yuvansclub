@@ -26,6 +26,26 @@ Route::middleware('auth')->group(function () {
     // Membership fees
     Route::resource('membership-fees', MembershipFeeController::class);
     
+    // Announcements - accessible to all, creation restricted by gates
+    Route::resource('announcements', \App\Http\Controllers\AnnouncementController::class);
+    
+    // Events - accessible to all, creation restricted by gates
+    Route::resource('events', \App\Http\Controllers\EventController::class);
+    
+    // Notifications - user specific
+    Route::get('/notifications', [\App\Http\Controllers\NotificationController::class, 'index'])->name('notifications.index');
+    Route::patch('/notifications/{notification}/read', [\App\Http\Controllers\NotificationController::class, 'markAsRead'])->name('notifications.read');
+    Route::delete('/notifications/{notification}', [\App\Http\Controllers\NotificationController::class, 'destroy'])->name('notifications.destroy');
+    
+    // Financial Reports - restricted by gates
+    Route::resource('financial-reports', \App\Http\Controllers\FinancialReportController::class);
+    Route::get('/financial-reports-generate', [\App\Http\Controllers\FinancialReportController::class, 'generateMonthlyReport'])->name('financial-reports.generate');
+    
+    // Mail Center - admin only
+    Route::get('/mails', [\App\Http\Controllers\MailController::class, 'index'])->name('mails.index');
+    Route::get('/mails/compose', [\App\Http\Controllers\MailController::class, 'compose'])->name('mails.compose');
+    Route::post('/mails/send', [\App\Http\Controllers\MailController::class, 'send'])->name('mails.send');
+    
     // Admin routes
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [AdminController::class, 'index'])->name('index');
